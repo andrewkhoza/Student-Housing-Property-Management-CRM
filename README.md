@@ -6,6 +6,9 @@ Indalo is a full-featured, role-based CRM and portal system for **student housin
 
 </div>
 
+> ### 🚧 Project Status: Technical Proof-of-Concept (MVP)
+> This repository serves as a deep-dive into **South African Fintech and Compliance logic**. While the UI and non-critical modules are in active development, the core "Heavy Lifting" logic—including the Luhn Algorithm for ID validation, Yoco payment orchestration, and digital lease workflows—is fully implemented and verifiable.
+
 ---
 
 ## Table of Contents
