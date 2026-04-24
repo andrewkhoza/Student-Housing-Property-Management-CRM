@@ -1,0 +1,753 @@
+/* =========================================
+   1. FONTS & VARIABLES
+   ========================================= */
+/* Importing Indalo Fonts (Playfair, Inter, Dancing Script) */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&family=Dancing+Script&display=swap");
+
+:root {
+  /* BRAND COLORS */
+  --indalo-purple: #9d85a8;
+  --indalo-rose: #ac868e;
+  --indalo-peach: #fdbf86;
+  --indalo-yellow: #fde496;
+  --indalo-text: #6b5b72;
+  --indalo-bg: #fafafa;
+
+  /* FUNCTIONAL MAPPINGS (Bridging the new navbar logic with Brand colors) */
+  --primary-color: var(--indalo-purple);
+  --primary-hover: #866f91; /* Slightly darker purple */
+  --nav-height: 80px;
+}
+
+/* =========================================
+   2. GLOBAL STYLES
+   ========================================= */
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--indalo-text);
+  background-color: var(--indalo-bg);
+  /* Ensure content doesn't hide behind fixed navbar */
+  padding-top: var(--nav-height);
+  overflow-x: hidden;
+}
+
+/* Elegant Headings */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: "Playfair Display", serif;
+  color: var(--indalo-purple);
+  font-weight: 700;
+}
+
+/* =========================================
+   3. NAVBAR STYLES (Glassmorphism + Brand)
+   ========================================= */
+.modern-navbar {
+  background: rgba(255, 255, 255, 0.95); /* High opacity white */
+  backdrop-filter: blur(12px); /* Glass blur effect */
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+  height: var(--nav-height);
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(157, 133, 168, 0.1);
+}
+
+/* Brand Text inside Navbar */
+.navbar-brand .logo-text {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  color: var(--indalo-purple);
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+/* Nav Links */
+.nav-link {
+  font-weight: 500;
+  color: #666 !important;
+  font-size: 0.95rem;
+  padding: 8px 16px !important;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--indalo-purple) !important;
+  background: rgba(157, 133, 168, 0.08); /* Light purple background */
+}
+
+/* Dropdown Menus */
+.dropdown-menu {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  padding: 8px;
+  margin-top: 15px; /* Offset for aesthetic */
+  animation: slideUp 0.2s ease-out;
+}
+
+.dropdown-item {
+  font-size: 0.9rem;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: var(--indalo-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(157, 133, 168, 0.05);
+  color: var(--indalo-purple);
+}
+
+.dropdown-item i {
+  width: 20px;
+  text-align: center;
+  color: var(--indalo-rose); /* Icon color */
+}
+
+.dropdown-item:hover i {
+  color: var(--indalo-purple);
+}
+
+/* User Avatar */
+.header-profile-user {
+  object-fit: cover;
+  border: 2px solid transparent;
+  transition: 0.3s;
+}
+
+.header-profile-user:hover {
+  border-color: var(--indalo-purple);
+}
+
+/* =========================================
+   4. BUTTONS & GRADIENTS
+   ========================================= */
+/* Mapping .btn-nav-primary to the Indalo Gradient look */
+.btn-nav-primary,
+.btn-indalo {
+  background: linear-gradient(
+    90deg,
+    var(--indalo-rose) 0%,
+    var(--indalo-purple) 100%
+  );
+  color: white !important;
+  border: none;
+  font-weight: 600;
+  padding: 10px 25px !important;
+  border-radius: 50px; /* Pill shape */
+  box-shadow: 0 4px 15px rgba(157, 133, 168, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-nav-primary:hover,
+.btn-indalo:hover {
+  transform: translateY(-2px);
+  color: white !important;
+  box-shadow: 0 6px 20px rgba(157, 133, 168, 0.5);
+  background: linear-gradient(
+    90deg,
+    var(--indalo-purple) 0%,
+    var(--indalo-rose) 100%
+  ); /* Subtle gradient swap on hover */
+}
+
+/* The Golden Bar (Decorative) */
+.gold-bar {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--indalo-yellow) 0%,
+    var(--indalo-peach) 50%,
+    #f8a77e 100%
+  );
+}
+
+/* =========================================
+   5. MOBILE & RESPONSIVE STYLES
+   ========================================= */
+.mobile-cart-link {
+  color: var(--indalo-text);
+  margin-right: 15px;
+  position: relative;
+}
+
+.mobile-cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  font-size: 0.6rem;
+  background-color: var(--indalo-rose) !important;
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    margin-top: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .btn-nav-primary {
+    width: 100%;
+    margin-top: 10px;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   6. FOOTER STYLES
+   ========================================= */
+.footer {
+  background-color: white;
+  border-top: none;
+  position: relative;
+  padding-top: 60px;
+  margin-top: auto; /* Pushes footer to bottom */
+}
+
+/* Decorative Triangles */
+.footer::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 200px 200px;
+  border-color: transparent transparent var(--indalo-rose) transparent;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* =========================================
+   7. UTILITIES / ANIMATIONS
+   ========================================= */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Helper for hover cards (Home Page) */
+.hover-card:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+/* ADD THIS TO SITE.CSS */
+
+/* A subtle geometric pattern for backgrounds */
+.bg-pattern-africa {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239D85A8' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* A bold heritage strip (replaces the plain gold bar if you want texture) */
+.heritage-strip {
+  height: 10px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--indalo-rose),
+    var(--indalo-rose) 10px,
+    var(--indalo-peach) 10px,
+    var(--indalo-peach) 20px
+  );
+}
+/* =========================
+   INDALO FOOTER STYLES
+   ========================= */
+.modern-footer {
+  background-color: white;
+  color: var(--indalo-text);
+  font-family: "Inter", sans-serif;
+  padding-top: 0; /* Removing top padding to fit the gold bar */
+  padding-bottom: 30px;
+  font-size: 0.95rem;
+  margin-top: auto;
+  position: relative;
+  overflow: hidden; /* Clips the decorative triangles */
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* The Signature Golden Gradient Bar */
+.footer-gold-bar {
+  height: 8px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--indalo-yellow) 0%,
+    var(--indalo-peach) 50%,
+    #f8a77e 100%
+  );
+  margin-bottom: 60px;
+}
+
+/* Logo Column */
+.footer-logo {
+  margin-bottom: 20px;
+  display: block;
+}
+
+.footer-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #888;
+  max-width: 300px;
+}
+
+/* Headings */
+.footer-heading {
+  font-family: "Playfair Display", serif;
+  color: var(--indalo-purple);
+  font-weight: 700;
+  margin-bottom: 25px;
+  font-size: 1.2rem;
+}
+
+/* Links */
+.footer-ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-ul li {
+  margin-bottom: 12px;
+}
+
+.footer-link {
+  color: #666;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.footer-link:hover {
+  color: var(--indalo-rose);
+  transform: translateX(5px);
+}
+
+/* Contact Info Items */
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  color: #666;
+}
+
+.contact-item i {
+  color: var(--indalo-peach);
+  margin-right: 12px;
+  margin-top: 4px;
+  font-size: 1.1rem;
+}
+
+/* Divider */
+.footer-divider {
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  margin: 50px 0 30px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Copyright */
+.copyright-text {
+  font-size: 0.85rem;
+  color: #999;
+  position: relative;
+  z-index: 2;
+}
+
+.dev-link {
+  color: var(--indalo-purple);
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.dev-link:hover {
+  color: var(--indalo-rose);
+}
+
+/* DECORATIVE TRIANGLES (Bottom Right) */
+.modern-footer::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 250px 250px;
+  border-color: transparent transparent rgba(172, 134, 142, 0.1) transparent; /* Rose color with low opacity */
+  pointer-events: none;
+}
+
+.modern-footer::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 100px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 150px 150px;
+  border-color: transparent transparent rgba(157, 133, 168, 0.1) transparent; /* Purple color with low opacity */
+  pointer-events: none;
+  z-index: 1;
+}
+.btn-indalo {
+  background: linear-gradient(90deg, #ac868e 0%, #9d85a8 100%);
+  color: white;
+  border: none;
+  transition: transform 0.2s;
+}
+.btn-indalo:hover {
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(157, 133, 168, 0.4);
+}
+/* =========================================
+   8. SIGNUP & LOGIN PAGE SPECIFICS
+   ========================================= */
+
+/* Lock the body to prevent any scrolling */
+body.auth-page-body {
+  padding-top: 0 !important; /* This removes the "white thing" at the top */
+  overflow: hidden !important;
+  height: 100vh;
+  background-color: var(--indalo-bg);
+}
+
+.auth-title {
+  font-family: "Playfair Display", serif;
+  color: var(--indalo-purple);
+  font-weight: 700;
+  margin-top: 5px; /* Reduced margin */
+  font-size: 1.5rem; /* Smaller font */
+}
+
+.auth-subtitle {
+  color: var(--indalo-text);
+  opacity: 0.8;
+  font-size: 0.85rem; /* Smaller subtitle */
+  margin-bottom: 0;
+}
+
+.auth-logo {
+  height: 80px; /* Reduced from 150px to save space */
+  width: auto;
+  margin-bottom: 10px;
+}
+
+/* --- BUBBLE ANIMATION --- */
+.bg-circles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-circles li {
+  position: absolute;
+  display: block;
+  list-style: none;
+  background: rgba(253, 191, 134, 0.3);
+  animation: floatUp 25s linear infinite;
+  bottom: -150px;
+  border-radius: 50%;
+}
+
+/* Gradient Button */
+.btn-auth {
+  background: linear-gradient(
+    90deg,
+    var(--indalo-rose) 0%,
+    var(--indalo-purple) 100%
+  );
+  color: white !important;
+  font-weight: 600;
+  padding: 10px !important; /* Thinner button */
+  border-radius: 50px;
+  width: 100%;
+  border: none;
+  transition: 0.3s;
+}
+
+/* =========================================
+   9. SIGNUP PAGE LAYOUT FIX (COMPACT)
+   ========================================= */
+
+.auth-bg {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100vh;
+  margin-top: 0 !important; /* Ensure there is no margin pushing it down */
+  overflow: hidden;
+  position: relative;
+  background: url("../images/login.png") no-repeat center center;
+  background-size: cover;
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px 30px; /* Reduced internal padding */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 480px; /* Narrower card */
+  z-index: 5;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 15px; /* Reduced gap */
+}
+
+.auth-body .mb-3 {
+  margin-bottom: 0.75rem !important; /* Tighter spacing between fields */
+}
+
+.auth-body .text-center.mt-4 {
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding-top: 10px;
+  margin-top: 15px !important;
+}
+
+/* =========================
+   PROPERTY DETAILS PAGE
+   ========================= */
+
+/* Feature Icons (Pastel Backgrounds) */
+.icon-box {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.bg-purple-light {
+  background-color: rgba(157, 133, 168, 0.1);
+}
+.bg-rose-light {
+  background-color: rgba(172, 134, 142, 0.1);
+}
+.bg-peach-light {
+  background-color: rgba(253, 191, 134, 0.15);
+}
+.bg-yellow-light {
+  background-color: rgba(253, 228, 150, 0.2);
+}
+
+/* Gallery Styling */
+.gallery-item {
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+.gallery-item:hover img {
+  transform: scale(1.03);
+  transition: transform 0.5s ease;
+}
+.gallery-item img {
+  transition: transform 0.5s ease;
+}
+
+/* Gradient Overlay for Main Image */
+.overlay-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+  pointer-events: none;
+}
+
+/* Room Cards */
+.room-card {
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.03) !important;
+}
+.room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08) !important;
+  border-color: var(--indalo-purple) !important;
+}
+
+/* Sidebar Booking Card Glassmorphism override */
+.sticky-top .card {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Outline Button Specific for Indalo */
+.btn-outline-indalo {
+  color: var(--indalo-purple);
+  border: 2px solid var(--indalo-purple);
+  font-weight: 600;
+  background: transparent;
+  transition: 0.3s;
+}
+.btn-outline-indalo:hover {
+  background-color: var(--indalo-purple);
+  color: white;
+}
+
+/* Badge Color Override */
+.bg-indalo-rose {
+  background-color: var(--indalo-rose);
+  color: white;
+}
+/* =========================
+   APPLICATION STATUS TIMELINE
+   ========================= */
+
+/* Timeline Container */
+.timeline-wrapper {
+  position: relative;
+  padding-left: 10px;
+  margin-top: 30px;
+}
+
+/* The Vertical Line (Pipe) */
+.timeline-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  bottom: 0;
+  left: 19px; /* Centered behind the 20px marker */
+  width: 2px;
+  background: #e9ecef;
+  z-index: 0;
+}
+
+/* Individual Timeline Items */
+.timeline-item {
+  position: relative;
+  padding-bottom: 50px;
+  padding-left: 50px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Ensure the line doesn't peek out from the bottom of the last item */
+.timeline-item:last-child::after {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 20px;
+  width: 2px;
+  height: 100%;
+  background: #fff;
+  z-index: 1;
+}
+
+/* The Dot/Marker */
+.timeline-marker {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #e9ecef;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* --- ACTIVE STATE --- */
+.timeline-item.active .timeline-marker {
+  border-color: #4b2c60; /* Indalo Purple */
+  background: #4b2c60;
+  box-shadow: 0 0 0 4px rgba(75, 44, 96, 0.2);
+  animation: pulse-purple 2s infinite;
+}
+
+.timeline-item.active .timeline-content h6 {
+  color: #4b2c60;
+}
+
+/* --- COMPLETED STATE --- */
+.timeline-item.completed .timeline-marker {
+  border-color: #4b2c60;
+  background: #fff;
+}
+
+.timeline-item.completed .timeline-marker::after {
+  content: "✓";
+  font-size: 11px;
+  font-weight: bold;
+  color: #4b2c60;
+}
+
+/* Pulse Animation for active step */
+@keyframes pulse-purple {
+  0% {
+    box-shadow: 0 0 0 0px rgba(75, 44, 96, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(75, 44, 96, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0px rgba(75, 44, 96, 0);
+  }
+}
+
+/* Indalo Button Styles */
+.btn-indalo {
+  background-color: #4b2c60;
+  color: white;
+  border: none;
+}
+.btn-indalo:hover {
+  background-color: #3a224a;
+  color: white;
+}
+.text-indalo-purple {
+  color: #4b2c60;
+}
+
+/* Fix accordion arrow color and remove default border-radius issues */
+.accordion-button:not(.collapsed) {
+  color: #4b2c60;
+  background-color: #fff;
+  box-shadow: none;
+}
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: rgba(0, 0, 0, 0.125);
+}
+.accordion-button::after {
+  background-size: 1rem;
+}

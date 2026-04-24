@@ -1,0 +1,60 @@
+# IDE
+.idea
+.vscode
+nbproject
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Composer
+/vendor
+composer.phar
+composer.lock
+
+# Yarn / NPM
+yarn.lock
+node_modules/
+
+# Yii2 local configs
+/common/config/main-local.php
+/common/config/params-local.php
+/common/config/test-local.php
+/frontend/config/main-local.php
+/frontend/config/params-local.php
+/frontend/config/test-local.php
+/backend/config/main-local.php
+/backend/config/params-local.php
+/backend/config/test-local.php
+/console/config/main-local.php
+/console/config/params-local.php
+/console/config/test-local.php
+
+# Runtime directories
+/backend/runtime/*
+!/backend/runtime/.gitignore
+/console/runtime/*
+!/console/runtime/.gitignore
+/frontend/runtime/*
+!/frontend/runtime/.gitignore
+
+# Web assets
+/backend/web/assets/*
+!/backend/web/assets/.gitignore
+/frontend/web/assets/*
+!/frontend/web/assets/.gitignore
+
+# Uploads
+/frontend/web/uploads/*
+!/frontend/web/uploads/.gitignore
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
